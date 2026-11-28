@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
+import { QDINE_APP_BASE_URL } from '@/lib/config';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const response = await fetch('https://test.getqdine.com/api/auth/send-verification-otp', {
+    const response = await fetch(`${QDINE_APP_BASE_URL}/api/auth/send-verification-otp`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

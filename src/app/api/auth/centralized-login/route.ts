@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
+import { QDINE_APP_BASE_URL } from '@/lib/config';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
     // Call the external centralized login API
-    const response = await fetch('https://test.getqdine.com/api/auth/centralized-login', {
+    const response = await fetch(`${QDINE_APP_BASE_URL}/api/auth/centralized-login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

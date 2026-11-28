@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { QDINE_APP_BASE_URL } from '@/lib/config';
 
 type ProductType = 'POS' | 'DIGITAL_MENU' | 'QUEUE_MANAGEMENT';
 type PlanTier = 'PREMIUM' | 'ESSENTIAL';
@@ -129,14 +130,14 @@ export default function OnboardingPage() {
                         targetUrl = rawPortalUrl;
                     } else {
                         const path = rawPortalUrl.startsWith('/') ? rawPortalUrl : `/${rawPortalUrl}`;
-                        targetUrl = `https://test.getqdine.com${path}`;
+                        targetUrl = `${QDINE_APP_BASE_URL}${path}`;
                     }
                 } else {
                     const slug = data?.data?.restaurant?.slug || data?.data?.slug || data?.slug;
                     if (slug) {
-                        targetUrl = `https://test.getqdine.com/${slug}/admin/login`;
+                        targetUrl = `${QDINE_APP_BASE_URL}/${slug}/admin/login`;
                     } else {
-                        targetUrl = 'https://test.getqdine.com/admin';
+                        targetUrl = `${QDINE_APP_BASE_URL}/admin`;
                     }
                 }
 

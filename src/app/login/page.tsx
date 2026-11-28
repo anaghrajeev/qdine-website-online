@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { QDINE_APP_BASE_URL } from '@/lib/config';
 
 export default function LoginPage() {
     const router = useRouter();
@@ -49,19 +50,19 @@ export default function LoginPage() {
                         targetUrl = rawPortalUrl;
                     } else {
                         const path = rawPortalUrl.startsWith('/') ? rawPortalUrl : `/${rawPortalUrl}`;
-                        targetUrl = `https://test.getqdine.com${path}`;
+                        targetUrl = `${QDINE_APP_BASE_URL}${path}`;
                     }
                 } else {
                     const slug = data?.data?.slug || data?.slug || data?.user?.restaurant_slug;
                     if (slug) {
-                        targetUrl = `https://test.getqdine.com/${slug}/admin/orders`;
+                        targetUrl = `${QDINE_APP_BASE_URL}/${slug}/admin/orders`;
                     } else {
-                        targetUrl = 'https://test.getqdine.com/admin';
+                        targetUrl = `${QDINE_APP_BASE_URL}/admin`;
                     }
                 }
 
                 // Option 2: Token Bridge / URL Handshake
-                // Appends token to the portal URL so test.getqdine.com authenticates cross-domain
+                // Appends token to the portal URL so the app authenticates cross-domain
                 if (token && targetUrl) {
                     try {
                         const urlObj = new URL(targetUrl);
@@ -73,7 +74,7 @@ export default function LoginPage() {
                         window.location.href = `${targetUrl}${separator}token=${encodeURIComponent(token)}&auth_token=${encodeURIComponent(token)}`;
                     }
                 } else {
-                    window.location.href = targetUrl || 'https://test.getqdine.com/admin';
+                    window.location.href = targetUrl || `${QDINE_APP_BASE_URL}/admin`;
                 }
             } else {
                 setError(data.error || data.message || 'Login failed. Please check your credentials.');
