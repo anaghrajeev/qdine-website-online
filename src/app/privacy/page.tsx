@@ -13,15 +13,15 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <div className="max-w-none">
-          <p className="text-[14px] text-gray-500 mb-10 border-b border-gray-200 pb-4">Last Updated: December 2026</p>
+          <p className="text-[14px] text-gray-400 mb-10 border-b border-gray-200 pb-4">Last Updated: September 2025</p>
           
           <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-12 font-medium">
             At Qdine, operated by Devou Solutions LLP ("we", "us", or "our"), your privacy is our priority. We recognize that restaurants run on trust, and we extend that same trust to how we handle your data. This Privacy Policy explains our stringent safeguards and how we collect, use, and protect your information.
           </p>
 
-          <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">1. The Golden Rule: Your Data Is Never Sold or Used to Train AI</h2>
+          <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">1. The Golden Rule: We Do Not Sell Your Data</h2>
           <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-4">
-            We want to be absolutely clear: <strong>We will never sell, rent, share, or use your restaurant&apos;s data to train AI models.</strong> Your customer lists, sales volumes, and operational metrics are yours alone. We enforce strict data isolation to ensure your competitors can never access your proprietary information.
+            We want to be absolutely clear: <strong>We will never sell, rent, or trade your personal or business data to third parties.</strong> Your customer lists, sales volumes, and operational metrics are yours alone. We enforce strict data isolation to ensure your competitors can never access your proprietary information.
           </p>
 
           <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">2. Information We Collect</h2>
@@ -40,11 +40,12 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc pl-6 space-y-2 mb-8 text-gray-600 text-[16px] sm:text-[18px] leading-relaxed">
             <li>To facilitate fast, reliable point-of-sale transactions.</li>
-            <li>To generate secure, private analytics and reports strictly for your own dashboard.</li>
-            <li>To provide technical support, uptime monitoring, and security alerts.</li>
+            <li>To generate secure, private analytics and reports for your dashboard.</li>
+            <li>To train our internal AI features (using strictly anonymized, aggregated data stripped of identifying information).</li>
+            <li>To provide technical support and security alerts.</li>
           </ul>
 
-          <h2 id="security" className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight scroll-mt-28">4. Enterprise-Grade Security</h2>
+          <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">4. Enterprise-Grade Security</h2>
           <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-8">
             We treat your data with bank-level security. All data transmitted between your devices and our servers is encrypted using industry-standard TLS/SSL protocols. Payment processing is handled by PCI-DSS compliant partners; Qdine never stores raw credit card numbers on our servers. While we maintain rigorous safeguards, no system is perfectly secure, and we continuously monitor for emerging threats.
           </p>
@@ -70,14 +71,8 @@ export default function PrivacyPage() {
           </p>
 
           <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">8. Contact Us</h2>
-          <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-4">
-            If you have questions, concerns, or wish to exercise your data rights, our compliance team is ready to help at{' '}
-            <a className="text-[#0a714e] font-semibold hover:underline" href="mailto:support@getqdine.com">support@getqdine.com</a>
-            {' '}or{' '}
-            <a className="text-[#0a714e] font-semibold hover:underline" href="tel:+919061555512">+91 90615 55512</a>.
-          </p>
-          <p className="text-gray-500 text-[14px] sm:text-[15px] leading-relaxed">
-            <strong>Devou Solutions LLP</strong> · 4/461, 2nd Floor, Valamkottil Towers, Thrikkakara, Ernakulam, Kerala 682021, India.
+          <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-8">
+            If you have questions, concerns, or wish to exercise your data rights, our compliance team is ready to help at <a className="text-[#0a714e] font-semibold hover:underline" href="mailto:support@getqdine.com">support@getqdine.com</a>.
           </p>
         </div>
       </div>

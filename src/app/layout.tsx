@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: {
-    default: "Qdine — Intelligent Restaurant Management & POS System",
+    default: "Qdine — The World's #1 Intelligent Restaurant Management System",
     template: "%s | Qdine",
   },
   description: "Qdine is an intelligent restaurant management platform with AI-powered table management, inventory, digital menus, and analytics.",
