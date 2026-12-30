@@ -13,7 +13,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <div className="max-w-none">
-          <p className="text-[14px] text-gray-400 mb-10 border-b border-gray-200 pb-4">Last Updated: September 2025</p>
+          <p className="text-[14px] text-gray-500 mb-10 border-b border-gray-200 pb-4">Last Updated: December 2026</p>
           
           <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-12 font-medium">
             Welcome to Qdine, a restaurant management platform operated by Devou Solutions LLP ("Company", "we", "us", or "our"). We believe in a fair, transparent partnership. These Terms of Service ("Terms") outline your rights as our customer, as well as the rules that protect our platform. By accessing or using our Service, you agree to these Terms.
@@ -26,7 +26,7 @@ export default function TermsPage() {
 
           <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">2. Our Commitment to Confidentiality</h2>
           <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-8">
-            We understand that your sales and operational data are highly sensitive. We strictly guarantee that your proprietary business data will never be sold, leased, or shared with your competitors. We only utilize anonymized, aggregated data to improve our system infrastructure and AI features.
+            We understand that your sales and operational data are highly sensitive. We strictly guarantee that your proprietary business data will never be sold, leased, shared with your competitors, or used to train AI models. Your restaurant&apos;s data is processed solely to deliver and support the Qdine services you use.
           </p>
 
           <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">3. Use of the Service & Licensing</h2>
@@ -55,8 +55,14 @@ export default function TermsPage() {
           </p>
 
           <h2 className="font-serif text-[24px] sm:text-[28px] text-[#1a1a1a] mb-4 mt-12 font-bold tracking-tight">8. Contact Us</h2>
-          <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-8">
-            We are here to support your business. If you have any questions about these Terms, please contact us at <a className="text-[#0a714e] font-semibold hover:underline" href="mailto:support@getqdine.com">support@getqdine.com</a>.
+          <p className="text-gray-600 text-[16px] sm:text-[18px] leading-relaxed mb-4">
+            We are here to support your business. If you have any questions about these Terms, please contact us at{' '}
+            <a className="text-[#0a714e] font-semibold hover:underline" href="mailto:support@getqdine.com">support@getqdine.com</a>
+            {' '}or{' '}
+            <a className="text-[#0a714e] font-semibold hover:underline" href="tel:+919061555512">+91 90615 55512</a>.
+          </p>
+          <p className="text-gray-500 text-[14px] sm:text-[15px] leading-relaxed">
+            <strong>Devou Solutions LLP</strong> · 4/461, 2nd Floor, Valamkottil Towers, Thrikkakara, Ernakulam, Kerala 682021, India.
           </p>
         </div>
       </div>

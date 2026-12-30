@@ -146,9 +146,9 @@ export default function LoginPage() {
                                 <label className="block text-[13px] font-medium text-gray-700" htmlFor="password">
                                     Password
                                 </label>
-                                <a href="#" className="text-[12.5px] text-[#0a714e] font-semibold hover:underline">
+                                <Link href="/forgot-password" className="text-[12.5px] text-[#0a714e] font-semibold hover:underline">
                                     Forgot password?
-                                </a>
+                                </Link>
                             </div>
                             <div className="relative">
                                 <input
