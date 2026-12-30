@@ -4,26 +4,10 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { QDINE_APP_BASE_URL } from '@/lib/config';
-import {
-  ANNUAL_SAVINGS_PERCENT,
-  BillingCycle,
-  POS_PLANS,
-  PRINTER_OPTIONS,
-  PlanTier,
-  PrinterVariant,
-  ProductType,
-  STANDALONE_PRODUCTS,
-  TRIAL_DAYS,
-  formatINR,
-} from '@/lib/pricing';
 
-function OnboardingContent() {
-  const searchParams = useSearchParams();
-  const [step, setStep] = useState<1 | 2>(1);
-  const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+type ProductType = 'POS' | 'DIGITAL_MENU' | 'QUEUE_MANAGEMENT';
+type PlanTier = 'PREMIUM' | 'ESSENTIAL';
+type BillingCycle = 'ANNUALLY' | 'MONTHLY';
 
 const TRIAL_DAYS = 14;
 const ANNUAL_SAVINGS_PCT = 20;
@@ -568,9 +552,7 @@ function OnboardingContent() {
         `,
       }}
     >
-      {/* ========================================================= */}
-      {/* HEADER — adapts to Mobile / Tablet / Desktop references   */}
-      {/* ========================================================= */}
+      {/* HEADER */}
       <header className="w-full relative z-20 flex-shrink-0">
         {/* Desktop Header (lg+) */}
         <div className="hidden lg:flex items-center justify-between max-w-[1280px] mx-auto px-8 xl:px-12 h-[76px]">
@@ -635,12 +617,10 @@ function OnboardingContent() {
         </div>
       </header>
 
-      {/* ========================================================= */}
-      {/* STEP 1: PRODUCT & PLAN SELECTION                          */}
-      {/* ========================================================= */}
+      {/* STEP 1: PRODUCT & PLAN SELECTION */}
       {step === 1 && (
         <div className="flex-1 flex flex-col">
-          {/* ---------------- DESKTOP (lg+) ---------------- */}
+          {/* DESKTOP (lg+) */}
           <div className="hidden lg:flex flex-1 flex-col items-center justify-center px-8 pb-8 pt-2">
             <div className="text-center mb-7">
               <h1 className="font-serif text-[44px] xl:text-[50px] font-semibold text-[#111e18] tracking-[-0.02em] leading-[1.08] mb-2">
@@ -712,7 +692,7 @@ function OnboardingContent() {
                 </div>
               </div>
 
-              {/* DIGITAL MENU & QUEUE MANAGEMENT */}
+              {/* STANDALONE CARDS */}
               {Object.values(STANDALONE_META).map((product) => {
                 const selected = formData.product === product.id;
                 const price = isAnnual ? product.annual : product.monthly;
@@ -924,9 +904,6 @@ function OnboardingContent() {
                 </div>
               )}
             </div>
-                          );
-                        })}
-                      </div>
 
             {/* Primary CTA */}
             <button
@@ -964,9 +941,8 @@ function OnboardingContent() {
             </div>
           </div>
 
-          {/* ---------------- TABLET (md..lg) ---------------- */}
+          {/* TABLET (md..lg) */}
           <div className="hidden md:grid lg:hidden flex-1 max-w-[940px] w-full mx-auto px-7 pt-6 pb-10 grid-cols-[1.14fr_0.96fr] gap-7 items-center">
-            {/* Left Column: Headline + Stacked Cards */}
             <div>
               <h1 className="font-serif text-[42px] font-medium text-[#0c4632] tracking-[-0.02em] leading-[1.05] mb-3">
                 What does your
@@ -978,7 +954,6 @@ function OnboardingContent() {
               </p>
 
               <div className="space-y-3">
-                {/* POS Card */}
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, product: 'POS' })}
@@ -1021,7 +996,6 @@ function OnboardingContent() {
                   </div>
                 </button>
 
-                {/* Standalone Cards */}
                 {Object.values(STANDALONE_META).map((product) => {
                   const selected = formData.product === product.id;
                   const price = isAnnual ? product.annual : product.monthly;
@@ -1084,9 +1058,6 @@ function OnboardingContent() {
                     : activeStandalone!.name}
                 </span>
               </div>
-                            <p className="text-[12px] text-gray-500 leading-snug">{product.tagline}</p>
-                          </div>
-                        </div>
 
               <div className="mb-5">
                 <BillingToggle
@@ -1095,20 +1066,6 @@ function OnboardingContent() {
                   onChange={(cycle) => setFormData({ ...formData, billing_cycle: cycle })}
                 />
               </div>
-                            <div className="text-[10.5px] text-gray-500 mt-0.5">{activePeriodLabel}</div>
-                          </div>
-                          <div
-                            className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${selected
-                              ? isAmber
-                                ? 'border-amber-600 bg-amber-600'
-                                : 'border-blue-600 bg-blue-600'
-                              : 'border-gray-300 bg-white'
-                              }`}
-                          >
-                            {selected && <div className="w-2 h-2 rounded-full bg-white" />}
-                          </div>
-                        </div>
-                      </div>
 
               <div className="flex items-center gap-2 mb-5">
                 <span className="text-[44px] font-bold text-[#111e18] tracking-tight leading-none">
@@ -1176,7 +1133,7 @@ function OnboardingContent() {
             </div>
           </div>
 
-          {/* ---------------- MOBILE (<md) ---------------- */}
+          {/* MOBILE (<md) */}
           <div className="flex md:hidden flex-1 flex-col">
             <div className="flex-1 px-5 pt-3 pb-28">
               <h1 className="font-serif text-[34px] min-[390px]:text-[38px] font-medium text-[#0a714e] tracking-[-0.02em] leading-[1.06] mb-2">
@@ -1188,9 +1145,7 @@ function OnboardingContent() {
                 Pick what fits you best — switch anytime.
               </p>
 
-              {/* Stacked Product Cards */}
               <div className="space-y-3 mb-6">
-                {/* POS */}
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, product: 'POS' })}
@@ -1233,7 +1188,6 @@ function OnboardingContent() {
                   </div>
                 </button>
 
-                {/* Standalone */}
                 {Object.values(STANDALONE_META).map((product) => {
                   const selected = formData.product === product.id;
                   const price = isAnnual ? product.annual : product.monthly;
@@ -1285,7 +1239,6 @@ function OnboardingContent() {
                 })}
               </div>
 
-              {/* YOUR PLAN Panel */}
               <div className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#7b8b82] mb-2.5 pl-1">
                 Your Plan
               </div>
@@ -1296,33 +1249,6 @@ function OnboardingContent() {
                     value={formData.billing_cycle}
                     onChange={(cycle) => setFormData({ ...formData, billing_cycle: cycle })}
                   />
-                {/* Password */}
-                <div>
-                  <label className="block text-[13px] font-medium text-gray-700 mb-1" htmlFor="password">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      minLength={6}
-                      className="w-full px-4 py-2.5 rounded-xl bg-gray-50/70 border border-gray-200/90 focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/10 outline-none transition-all text-[#1a1a1a] text-[16px] sm:text-[14px] placeholder:text-gray-400 pr-11 tracking-wider"
-                      placeholder="Minimum 6 characters"
-                      value={formData.admin_password}
-                      onChange={(e) => setFormData({ ...formData, admin_password: e.target.value })}
-                    />
-                    <button
-                      type="button"
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer"
-                      onClick={() => setShowPassword(!showPassword)}
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    >
-                      <span className="material-symbols-outlined text-[19px]">
-                        {showPassword ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
-                  </div>
                 </div>
 
                 {formData.product === 'POS' ? (
@@ -1388,6 +1314,7 @@ function OnboardingContent() {
                   </div>
                 )}
               </div>
+            </div>
 
             {/* Docked Bottom Sticky CTA */}
             <div className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#e6ede9] px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-18px_rgba(0,0,0,0.12)]">
@@ -1413,9 +1340,7 @@ function OnboardingContent() {
         </div>
       )}
 
-      {/* ========================================================= */}
-      {/* STEP 2: ACCOUNT DETAILS & EMAIL OTP VERIFICATION          */}
-      {/* ========================================================= */}
+      {/* STEP 2: ACCOUNT DETAILS & EMAIL OTP VERIFICATION */}
       {step === 2 && (
         <div className="flex-1 flex flex-col items-center justify-center px-5 sm:px-8 pt-4 pb-10">
           <div className="w-full max-w-[520px]">
@@ -1429,7 +1354,6 @@ function OnboardingContent() {
             </div>
 
             <div className="bg-white rounded-[24px] border border-[#e3eae6] shadow-[0_20px_50px_-24px_rgba(10,113,78,0.18)] p-5 sm:p-7">
-              {/* Compact Selected Plan Summary */}
               <div className="flex items-start justify-between gap-3 rounded-2xl bg-[#eff8f3] border border-[#cfe7da] p-3.5 mb-5">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <span className="material-symbols-outlined text-[19px] text-[#0a714e] mt-0.5 flex-shrink-0">
@@ -1533,7 +1457,6 @@ function OnboardingContent() {
                     </button>
                   </div>
                 </div>
-              </form>
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
@@ -1641,9 +1564,6 @@ function OnboardingContent() {
                 <span>Cancel anytime</span>
               </p>
             </div>
-          )}
-        </div>
-      </div>
 
             <p className="mt-5 text-center text-[13px] text-[#5c6b63] md:hidden">
               Already have an account?{' '}
@@ -1652,30 +1572,10 @@ function OnboardingContent() {
               </Link>
             </p>
           </div>
-      {/* RIGHT PANEL: Angular Chevron + Lifestyle Image (Desktop) */}
-      <div className="hidden lg:flex relative w-full lg:w-[50%] xl:w-[52%] h-full flex-col justify-start items-start pt-14 lg:pt-16 xl:pt-20 2xl:pt-24 overflow-hidden bg-[#0a714e]">
-        <Image
-          src="/images/onboarding_hero.png"
-          alt="Run a Smarter Restaurant with Qdine"
-          fill
-          priority
-          sizes="(max-width: 1024px) 0vw, 55vw"
-          className="object-cover object-[70%_center]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/20 z-10 pointer-events-none" />
-
-        <div className="absolute inset-y-0 left-0 w-28 xl:w-36 z-20 pointer-events-none select-none">
-          <svg viewBox="0 0 120 1000" preserveAspectRatio="none" className="w-full h-full">
-            <polygon points="0,0 24,0 72,460 0,1000" fill="#ffffff" />
-            <polygon points="24,0 56,0 120,460 38,1000 0,1000 72,460" fill="#0a714e" />
-          </svg>
         </div>
       )}
 
-      {/* ========================================================= */}
-      {/* STEP 3: DONE / CONFIRMATION                               */}
-      {/* ========================================================= */}
+      {/* STEP 3: DONE */}
       {step === 3 && (
         <div className="flex-1 flex flex-col items-center justify-center px-5 pb-12 pt-4">
           <div className="w-full max-w-[460px] bg-white rounded-[24px] border border-[#e3eae6] shadow-[0_22px_50px_-24px_rgba(10,113,78,0.22)] p-8 text-center">
@@ -1699,9 +1599,7 @@ function OnboardingContent() {
         </div>
       )}
 
-      {/* ========================================================= */}
-      {/* COMPARE PLANS MODAL (Tablet "Compare Essential →")        */}
-      {/* ========================================================= */}
+      {/* COMPARE PLANS MODAL */}
       {showCompareModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
@@ -1796,20 +1694,6 @@ export default function OnboardingPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-[#f9fcfb]">
-          <span className="inline-block w-7 h-7 border-2 border-[#0a714e]/30 border-t-[#0a714e] rounded-full animate-spin" />
-        </div>
-      }
-    >
-      <OnboardingContent />
-    </Suspense>
-  );
-}
-
-export default function OnboardingPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-white">
           <span className="inline-block w-7 h-7 border-2 border-[#0a714e]/30 border-t-[#0a714e] rounded-full animate-spin" />
         </div>
       }
