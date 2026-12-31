@@ -206,7 +206,7 @@ function Stepper({
                     ? 'bg-[#0a714e] text-white shadow-xs'
                     : isDone
                     ? 'bg-[#0a714e]/15 text-[#0a714e]'
-                    : 'bg-white text-[#8c9a92] border border-[#dce4df]'
+                    : 'bg-white text-[#9ca3af] border border-[#e5e7eb]'
                 }`}
               >
                 {isDone ? (
@@ -222,8 +222,8 @@ function Stepper({
                   isActive
                     ? 'text-[#0a714e]'
                     : isDone
-                    ? 'text-[#2b4238]'
-                    : 'text-[#8c9a92]'
+                    ? 'text-[#374151]'
+                    : 'text-[#9ca3af]'
                 }`}
               >
                 {item.label}
@@ -235,9 +235,9 @@ function Stepper({
                 className={`w-6 sm:w-8 ${
                   dashed
                     ? `border-t-[1.5px] border-dashed ${
-                        step > item.num ? 'border-[#0a714e]' : 'border-[#d0dbd4]'
+                        step > item.num ? 'border-[#0a714e]' : 'border-[#e5e7eb]'
                       }`
-                    : `h-[1.5px] ${step > item.num ? 'bg-[#0a714e]' : 'bg-[#d0dbd4]'}`
+                    : `h-[1.5px] ${step > item.num ? 'bg-[#0a714e]' : 'bg-[#e5e7eb]'}`
                 }`}
               />
             )}
@@ -260,7 +260,7 @@ function BillingToggle({
   const isAnnual = value === 'ANNUALLY';
   return (
     <div
-      className={`inline-flex items-center p-1 rounded-full bg-[#eef3f0] border border-[#e3eae6] ${
+      className={`inline-flex items-center p-1 rounded-full bg-[#f3f4f6] border border-[#e5e7eb] ${
         fullWidth ? 'w-full grid grid-cols-2' : ''
       }`}
     >
@@ -273,7 +273,7 @@ function BillingToggle({
         className={`flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
           isAnnual
             ? 'bg-[#0a714e] text-white shadow-xs'
-            : 'text-[#4c5c54] hover:text-[#16261f]'
+            : 'text-[#4b5563] hover:text-[#1a1a1a]'
         }`}
       >
         <span>Annual</span>
@@ -294,7 +294,7 @@ function BillingToggle({
         className={`flex items-center justify-center rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
           !isAnnual
             ? 'bg-[#0a714e] text-white shadow-xs'
-            : 'text-[#4c5c54] hover:text-[#16261f]'
+            : 'text-[#4b5563] hover:text-[#1a1a1a]'
         }`}
       >
         Monthly
@@ -543,13 +543,7 @@ function OnboardingContent() {
       className="min-h-[100dvh] flex flex-col relative overflow-x-hidden"
       style={{
         fontFamily: 'var(--font-display), var(--font-label), "Plus Jakarta Sans", sans-serif',
-        background: `
-          radial-gradient(ellipse 65% 55% at 8% 12%, rgba(16, 185, 129, 0.11), transparent 68%),
-          radial-gradient(ellipse 55% 50% at 92% 88%, rgba(10, 113, 78, 0.10), transparent 65%),
-          radial-gradient(ellipse 50% 45% at 84% 14%, rgba(167, 243, 208, 0.14), transparent 62%),
-          radial-gradient(ellipse 45% 40% at 20% 90%, rgba(167, 243, 208, 0.10), transparent 60%),
-          #f9fcfb
-        `,
+        backgroundColor: '#fdfaf6',
       }}
     >
       {/* HEADER */}
@@ -562,9 +556,9 @@ function OnboardingContent() {
 
           <Stepper step={step} onSelectStep={(t) => { setError(''); setStep(t); }} dashed />
 
-          <div className="text-[13.5px] text-[#526059] font-medium">
+          <div className="text-[13.5px] text-[#4b5563] font-medium">
             Already have an account?{' '}
-            <Link href="/login" className="text-[#111e18] font-bold underline underline-offset-4 hover:text-[#0a714e] transition-colors ml-1">
+            <Link href="/login" className="text-[#1a1a1a] font-bold underline underline-offset-4 hover:text-[#0a714e] transition-colors ml-1">
               Log in
             </Link>
           </div>
@@ -593,7 +587,7 @@ function OnboardingContent() {
                 setStep(1);
               }}
               aria-label="Back to plan selection"
-              className="w-10 h-10 rounded-full bg-white border border-[#e2eae5] shadow-2xs flex items-center justify-center text-[#0a714e] cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white border border-[#e5e7eb] shadow-2xs flex items-center justify-center text-[#1a1a1a] cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]">chevron_left</span>
             </button>
@@ -601,7 +595,7 @@ function OnboardingContent() {
             <Link
               href="/"
               aria-label="Back to home"
-              className="w-10 h-10 rounded-full bg-white border border-[#e2eae5] shadow-2xs flex items-center justify-center text-[#0a714e]"
+              className="w-10 h-10 rounded-full bg-white border border-[#e5e7eb] shadow-2xs flex items-center justify-center text-[#1a1a1a]"
             >
               <span className="material-symbols-outlined text-[20px]">chevron_left</span>
             </Link>
@@ -611,7 +605,7 @@ function OnboardingContent() {
             <QdineWordmark height={30} />
           </Link>
 
-          <span className="text-[12.5px] font-medium text-[#5f6f67] min-w-[68px] text-right">
+          <span className="text-[12.5px] font-medium text-[#6b7280] min-w-[68px] text-right">
             {step === 3 ? 'Done' : `Step ${step} of 2`}
           </span>
         </div>
@@ -623,10 +617,10 @@ function OnboardingContent() {
           {/* DESKTOP (lg+) */}
           <div className="hidden lg:flex flex-1 flex-col items-center justify-center px-8 pb-8 pt-2">
             <div className="text-center mb-7">
-              <h1 className="font-serif text-[44px] xl:text-[50px] font-semibold text-[#111e18] tracking-[-0.02em] leading-[1.08] mb-2">
+              <h1 className="font-serif text-[44px] xl:text-[50px] font-normal text-[#1a1a1a] tracking-[-0.02em] leading-[1.08] mb-2">
                 What does your restaurant need?
               </h1>
-              <p className="text-[15.5px] text-[#526059] font-normal">
+              <p className="text-[15.5px] text-[#4b5563] font-normal">
                 One decision, zero confusion. Switch or add more anytime.
               </p>
             </div>
@@ -646,8 +640,8 @@ function OnboardingContent() {
                 }}
                 className={`relative rounded-[20px] p-5 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[192px] ${
                   formData.product === 'POS'
-                    ? 'bg-gradient-to-b from-[#eff8f3] to-[#f8fdfb] border-[1.5px] border-[#0a714e] shadow-[0_12px_30px_-16px_rgba(10,113,78,0.28)]'
-                    : 'bg-white border border-[#e3eae6] hover:border-[#b9ccc1] shadow-[0_4px_16px_-10px_rgba(16,40,30,0.08)]'
+                    ? 'bg-gradient-to-b from-[#f3f8f6] to-[#ffffff] border-[1.5px] border-[#0a714e] shadow-[0_12px_30px_-16px_rgba(0,0,0,0.05)]'
+                    : 'bg-white border border-[#e5e7eb] hover:border-[#d1d5db] shadow-[0_4px_16px_-10px_rgba(0,0,0,0.04)]'
                 }`}
               >
                 {formData.product === 'POS' && (
@@ -661,23 +655,23 @@ function OnboardingContent() {
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#d9f0e4] text-[#0a714e] flex items-center justify-center flex-shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#e6f1ed] text-[#0a714e] flex items-center justify-center flex-shrink-0">
                         <span className="material-symbols-outlined text-[21px]">point_of_sale</span>
                       </div>
                       <div className="min-w-0">
                         <div className="text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#0a714e] mb-0.5">
                           POS System
                         </div>
-                        <h2 className="text-[17px] font-bold text-[#111e18] leading-[1.2] tracking-[-0.01em]">
+                        <h2 className="text-[17px] font-bold text-[#1a1a1a] leading-[1.2] tracking-[-0.01em]">
                           Run my whole restaurant
                         </h2>
                       </div>
                     </div>
                     {formData.product !== 'POS' && (
-                      <span className="w-5 h-5 rounded-full border-[1.5px] border-[#cbd6d0] flex-shrink-0 mt-0.5" />
+                      <span className="w-5 h-5 rounded-full border-[1.5px] border-[#d1d5db] flex-shrink-0 mt-0.5" />
                     )}
                   </div>
-                  <p className="text-[12.5px] text-[#5c6b63] leading-[1.45] pl-[52px]">
+                  <p className="text-[12.5px] text-[#6b7280] leading-[1.45] pl-[52px]">
                     Orders, tables, billing, inventory — all in one place
                   </p>
                 </div>
@@ -686,7 +680,7 @@ function OnboardingContent() {
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0a714e] text-white text-[10px] font-bold tracking-[0.04em] uppercase">
                     {TRIAL_DAYS} Days Free
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#dff3e8] text-[#0a714e] text-[11px] font-semibold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e6f1ed] text-[#0a714e] text-[11px] font-semibold">
                     <span className="text-[10px]">✦</span> Most restaurants choose this
                   </span>
                 </div>
@@ -710,8 +704,8 @@ function OnboardingContent() {
                     }}
                     className={`relative rounded-[20px] p-5 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[192px] ${
                       selected
-                        ? 'bg-gradient-to-b from-[#eff8f3] to-[#f8fdfb] border-[1.5px] border-[#0a714e] shadow-[0_12px_30px_-16px_rgba(10,113,78,0.28)]'
-                        : 'bg-white border border-[#e3eae6] hover:border-[#b9ccc1] shadow-[0_4px_16px_-10px_rgba(16,40,30,0.08)]'
+                        ? 'bg-gradient-to-b from-[#f3f8f6] to-[#ffffff] border-[1.5px] border-[#0a714e] shadow-[0_12px_30px_-16px_rgba(0,0,0,0.05)]'
+                        : 'bg-white border border-[#e5e7eb] hover:border-[#d1d5db] shadow-[0_4px_16px_-10px_rgba(0,0,0,0.04)]'
                     }`}
                   >
                     {selected && (
@@ -732,25 +726,25 @@ function OnboardingContent() {
                             <div className={`text-[10.5px] font-bold tracking-[0.06em] uppercase ${product.eyebrowColor} mb-0.5`}>
                               {product.eyebrow}
                             </div>
-                            <h2 className="text-[17px] font-bold text-[#111e18] leading-[1.2] tracking-[-0.01em]">
+                            <h2 className="text-[17px] font-bold text-[#1a1a1a] leading-[1.2] tracking-[-0.01em]">
                               {product.title}
                             </h2>
                           </div>
                         </div>
                         {!selected && (
-                          <span className="w-5 h-5 rounded-full border-[1.5px] border-[#cbd6d0] flex-shrink-0 mt-0.5" />
+                          <span className="w-5 h-5 rounded-full border-[1.5px] border-[#d1d5db] flex-shrink-0 mt-0.5" />
                         )}
                       </div>
-                      <p className="text-[12.5px] text-[#5c6b63] leading-[1.45] pl-[52px]">
+                      <p className="text-[12.5px] text-[#6b7280] leading-[1.45] pl-[52px]">
                         {product.desktopDesc}
                       </p>
                     </div>
 
                     <div className="mt-4 flex items-baseline gap-0.5">
-                      <span className="text-[28px] font-bold text-[#111e18] tracking-tight leading-none">
+                      <span className="text-[28px] font-bold text-[#1a1a1a] tracking-tight leading-none">
                         {formatINR(price)}
                       </span>
-                      <span className="text-[14px] font-medium text-[#5c6b63]">
+                      <span className="text-[14px] font-medium text-[#6b7280]">
                         {periodLabel}
                       </span>
                     </div>
@@ -760,13 +754,13 @@ function OnboardingContent() {
             </div>
 
             {/* Unified Plan Sub-Panel */}
-            <div className="w-full max-w-[820px] bg-white rounded-[20px] border border-[#e3eae6] shadow-[0_14px_40px_-20px_rgba(10,113,78,0.14)] overflow-hidden mb-7">
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#edf2ef]">
+            <div className="w-full max-w-[820px] bg-white rounded-[20px] border border-[#e5e7eb] shadow-[0_14px_40px_-20px_rgba(0,0,0,0.05)] overflow-hidden mb-7">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#f3f4f6]">
                 <div className="flex items-center gap-2 text-[12.5px]">
-                  <span className="font-semibold tracking-[0.06em] uppercase text-[#7b8b82]">
+                  <span className="font-semibold tracking-[0.06em] uppercase text-[#6b7280]">
                     Your Plan —
                   </span>
-                  <span className="font-bold text-[#111e18]">
+                  <span className="font-bold text-[#1a1a1a]">
                     {formData.product === 'POS' ? 'POS System' : activeStandalone!.name}
                   </span>
                 </div>
@@ -797,15 +791,15 @@ function OnboardingContent() {
                         }}
                         className={`rounded-[16px] p-5 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                           selected
-                            ? 'bg-gradient-to-b from-[#eaf6ef] to-[#f4fbf7] border-[1.5px] border-[#0a714e]'
-                            : 'bg-white border border-[#e6ece8] hover:border-[#c3d3ca]'
+                            ? 'bg-gradient-to-b from-[#f3f8f6] to-[#ffffff] border-[1.5px] border-[#0a714e]'
+                            : 'bg-white border border-[#e5e7eb] hover:border-[#d1d5db]'
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="text-[15px] font-bold text-[#111e18]">{tier.name}</span>
+                            <span className="text-[15px] font-bold text-[#1a1a1a]">{tier.name}</span>
                             {tier.recommended && (
-                              <span className="text-[10px] font-bold tracking-[0.05em] uppercase px-2.5 py-0.5 rounded-full bg-[#dff2e7] text-[#0a714e]">
+                              <span className="text-[10px] font-bold tracking-[0.05em] uppercase px-2.5 py-0.5 rounded-full bg-[#e6f1ed] text-[#0a714e]">
                                 Recommended
                               </span>
                             )}
@@ -813,10 +807,10 @@ function OnboardingContent() {
 
                           <div className="flex items-center gap-2 mb-3.5">
                             <div className="flex items-baseline gap-0.5">
-                              <span className="text-[30px] font-bold text-[#111e18] tracking-tight leading-none">
+                              <span className="text-[30px] font-bold text-[#1a1a1a] tracking-tight leading-none">
                                 {formatINR(price)}
                               </span>
-                              <span className="text-[14px] font-medium text-[#5c6b63]">
+                              <span className="text-[14px] font-medium text-[#6b7280]">
                                 {periodLabel}
                               </span>
                             </div>
@@ -832,12 +826,12 @@ function OnboardingContent() {
                               <li
                                 key={b}
                                 className={`flex items-center gap-2 text-[13px] ${
-                                  selected ? 'text-[#1c3228] font-medium' : 'text-[#5b6a62]'
+                                  selected ? 'text-[#1a1a1a] font-medium' : 'text-[#6b7280]'
                                 }`}
                               >
                                 <span
                                   className={`material-symbols-outlined text-[16px] flex-shrink-0 ${
-                                    selected ? 'text-[#0a714e]' : 'text-[#a3b5ab]'
+                                    selected ? 'text-[#0a714e]' : 'text-[#9ca3af]'
                                   }`}
                                 >
                                   check_circle
@@ -849,7 +843,7 @@ function OnboardingContent() {
                         </div>
 
                         {tierKey === 'ESSENTIAL' && (
-                          <div className="relative mt-4 pt-3 border-t border-[#eef2ef] flex items-center justify-end gap-1.5 text-[11.5px] text-[#73827a] font-medium">
+                          <div className="relative mt-4 pt-3 border-t border-[#f3f4f6] flex items-center justify-end gap-1.5 text-[11.5px] text-[#6b7280] font-medium">
                             <span>
                               {isAnnual ? 'Billed annually' : 'Billed monthly'} · GST included
                             </span>
@@ -862,12 +856,12 @@ function OnboardingContent() {
                               }}
                               onMouseEnter={() => setShowGstInfo(true)}
                               onMouseLeave={() => setShowGstInfo(false)}
-                              className="w-4 h-4 rounded-full border border-[#b7c4bc] text-[#73827a] flex items-center justify-center text-[10px] font-bold hover:border-[#0a714e] hover:text-[#0a714e] cursor-pointer"
+                              className="w-4 h-4 rounded-full border border-[#d1d5db] text-[#6b7280] flex items-center justify-center text-[10px] font-bold hover:border-[#0a714e] hover:text-[#0a714e] cursor-pointer"
                             >
                               ?
                             </button>
                             {showGstInfo && (
-                              <div className="absolute bottom-7 right-0 z-30 w-64 bg-[#111e18] text-white text-[11.5px] leading-relaxed rounded-xl p-3 shadow-lg text-left font-normal">
+                              <div className="absolute bottom-7 right-0 z-30 w-64 bg-[#1a1a1a] text-white text-[11.5px] leading-relaxed rounded-xl p-3 shadow-lg text-left font-normal">
                                 All prices are <b>GST inclusive</b> and per outlet. Monthly plans are 25% above the annual rate ÷ 12, so annual saves {ANNUAL_SAVINGS_PCT}%.
                               </div>
                             )}
@@ -881,17 +875,17 @@ function OnboardingContent() {
                 <div className="p-6 flex items-center justify-between gap-8">
                   <div className="flex-1">
                     <div className="flex items-baseline gap-1 mb-3">
-                      <span className="text-[34px] font-bold text-[#111e18] tracking-tight leading-none">
+                      <span className="text-[34px] font-bold text-[#1a1a1a] tracking-tight leading-none">
                         {formatINR(activePrice)}
                       </span>
-                      <span className="text-[15px] font-medium text-[#5c6b63]">{periodLabel}</span>
-                      <span className="text-[12.5px] text-[#73827a] ml-2">
+                      <span className="text-[15px] font-medium text-[#6b7280]">{periodLabel}</span>
+                      <span className="text-[12.5px] text-[#6b7280] ml-2">
                         {isAnnual ? 'Billed annually' : 'Billed monthly'} · GST included · Per outlet
                       </span>
                     </div>
                     <ul className="grid grid-cols-2 gap-x-6 gap-y-2 mb-3">
                       {activeStandalone!.features.map((feat) => (
-                        <li key={feat} className="flex items-center gap-2 text-[13px] text-[#1c3228] font-medium">
+                        <li key={feat} className="flex items-center gap-2 text-[13px] text-[#1a1a1a] font-medium">
                           <span className="material-symbols-outlined text-[16px] text-[#0a714e] flex-shrink-0">
                             check_circle
                           </span>
@@ -899,7 +893,7 @@ function OnboardingContent() {
                         </li>
                       ))}
                     </ul>
-                    <p className="text-[12px] text-[#6d7d74]">{activeStandalone!.note}</p>
+                    <p className="text-[12px] text-[#6b7280]">{activeStandalone!.note}</p>
                   </div>
                 </div>
               )}
@@ -912,20 +906,20 @@ function OnboardingContent() {
                 setError('');
                 setStep(2);
               }}
-              className="bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white px-10 py-3.5 rounded-full font-semibold text-[16px] transition-all shadow-[0_12px_28px_-10px_rgba(10,113,78,0.55)] inline-flex items-center gap-2 cursor-pointer mb-2.5"
+              className="bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white px-10 py-3.5 rounded-full font-semibold text-[16px] transition-all shadow-[0_12px_28px_-10px_rgba(0,0,0,0.05)] inline-flex items-center gap-2 cursor-pointer mb-2.5"
             >
               <span>{ctaLabel}</span>
               <span className="material-symbols-outlined text-[19px]">arrow_forward</span>
             </button>
 
-            <p className="text-[12.5px] text-[#6d7d74] mb-5">
+            <p className="text-[12.5px] text-[#6b7280] mb-5">
               {formData.product === 'POS'
                 ? 'No card. No charge today. Cancel in one tap.'
                 : 'GST included · Per outlet · Upgrade to POS anytime.'}
             </p>
 
             {/* Trust Row */}
-            <div className="flex items-center justify-center gap-7 text-[12.5px] font-semibold text-[#1e352b]">
+            <div className="flex items-center justify-center gap-7 text-[12.5px] font-semibold text-[#1a1a1a]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-[17px] text-[#0a714e]">verified_user</span>
                 GST included
@@ -944,12 +938,12 @@ function OnboardingContent() {
           {/* TABLET (md..lg) */}
           <div className="hidden md:grid lg:hidden flex-1 max-w-[940px] w-full mx-auto px-7 pt-6 pb-10 grid-cols-[1.14fr_0.96fr] gap-7 items-center">
             <div>
-              <h1 className="font-serif text-[42px] font-medium text-[#0c4632] tracking-[-0.02em] leading-[1.05] mb-3">
+              <h1 className="font-serif text-[42px] font-normal text-[#1a1a1a] tracking-[-0.02em] leading-[1.05] mb-3">
                 What does your
                 <br />
                 restaurant need?
               </h1>
-              <p className="text-[15px] text-[#526059] mb-6">
+              <p className="text-[15px] text-[#4b5563] mb-6">
                 Pick one to start. Switch anytime.
               </p>
 
@@ -959,19 +953,19 @@ function OnboardingContent() {
                   onClick={() => setFormData({ ...formData, product: 'POS' })}
                   className={`w-full rounded-[18px] p-4 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${
                     formData.product === 'POS'
-                      ? 'bg-[#ecf7f1] border-[1.5px] border-[#0a714e] shadow-[0_8px_22px_-12px_rgba(10,113,78,0.28)]'
-                      : 'bg-white border border-[#e3eae6] hover:border-[#b9ccc1]'
+                      ? 'bg-[#f3f8f6] border-[1.5px] border-[#0a714e] shadow-[0_8px_22px_-12px_rgba(0,0,0,0.05)]'
+                      : 'bg-white border border-[#e5e7eb] hover:border-[#d1d5db]'
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-11 h-11 rounded-xl bg-[#d6efe1] text-[#0a714e] flex items-center justify-center flex-shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-[#e6f1ed] text-[#0a714e] flex items-center justify-center flex-shrink-0">
                       <span className="material-symbols-outlined text-[22px]">point_of_sale</span>
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[15.5px] font-bold text-[#111e18] leading-tight mb-0.5">
+                      <div className="text-[15.5px] font-bold text-[#1a1a1a] leading-tight mb-0.5">
                         Run my whole restaurant
                       </div>
-                      <div className="text-[12.5px] text-[#5c6b63] truncate">
+                      <div className="text-[12.5px] text-[#6b7280] truncate">
                         POS, QR ordering, kitchen, billing, stock
                       </div>
                     </div>
@@ -984,7 +978,7 @@ function OnboardingContent() {
                       className={`w-6 h-6 rounded-full flex items-center justify-center border-[1.5px] ${
                         formData.product === 'POS'
                           ? 'bg-[#0a714e] border-[#0a714e] text-white'
-                          : 'border-[#cbd6d0]'
+                          : 'border-[#d1d5db]'
                       }`}
                     >
                       {formData.product === 'POS' && (
@@ -1006,8 +1000,8 @@ function OnboardingContent() {
                       onClick={() => setFormData({ ...formData, product: product.id })}
                       className={`w-full rounded-[18px] p-4 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${
                         selected
-                          ? 'bg-[#ecf7f1] border-[1.5px] border-[#0a714e] shadow-[0_8px_22px_-12px_rgba(10,113,78,0.28)]'
-                          : 'bg-white border border-[#e3eae6] hover:border-[#b9ccc1]'
+                          ? 'bg-[#f3f8f6] border-[1.5px] border-[#0a714e] shadow-[0_8px_22px_-12px_rgba(0,0,0,0.05)]'
+                          : 'bg-white border border-[#e5e7eb] hover:border-[#d1d5db]'
                       }`}
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
@@ -1015,10 +1009,10 @@ function OnboardingContent() {
                           <span className="material-symbols-outlined text-[22px]">{product.icon}</span>
                         </div>
                         <div className="min-w-0">
-                          <div className="text-[15.5px] font-bold text-[#111e18] leading-tight mb-0.5">
+                          <div className="text-[15.5px] font-bold text-[#1a1a1a] leading-tight mb-0.5">
                             {product.title}
                           </div>
-                          <div className="text-[12.5px] text-[#5c6b63] truncate">
+                          <div className="text-[12.5px] text-[#6b7280] truncate">
                             {product.tabletDesc}
                           </div>
                         </div>
@@ -1026,13 +1020,13 @@ function OnboardingContent() {
                       <div className="flex items-center gap-2.5 flex-shrink-0">
                         <span className="text-[16px] font-bold text-[#0a714e] whitespace-nowrap">
                           {formatINR(price)}
-                          <span className="text-[12px] font-medium text-[#5c6b63]">{periodLabel}</span>
+                          <span className="text-[12px] font-medium text-[#6b7280]">{periodLabel}</span>
                         </span>
                         <span
                           className={`w-6 h-6 rounded-full flex items-center justify-center border-[1.5px] ${
                             selected
                               ? 'bg-[#0a714e] border-[#0a714e] text-white'
-                              : 'border-[#cbd6d0]'
+                              : 'border-[#d1d5db]'
                           }`}
                         >
                           {selected && (
@@ -1049,8 +1043,8 @@ function OnboardingContent() {
             </div>
 
             {/* Right Column: Floating Selection Summary Card */}
-            <div className="bg-white/95 rounded-[24px] border border-[#e3eae6] shadow-[0_22px_50px_-24px_rgba(10,113,78,0.22)] p-6">
-              <div className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#7b8b82] mb-3">
+            <div className="bg-white/95 rounded-[24px] border border-[#e5e7eb] shadow-[0_22px_50px_-24px_rgba(0,0,0,0.06)] p-6">
+              <div className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#6b7280] mb-3">
                 Your Selection —{' '}
                 <span className="text-[#0a714e] normal-case tracking-normal font-bold text-[12.5px]">
                   {formData.product === 'POS'
@@ -1068,12 +1062,12 @@ function OnboardingContent() {
               </div>
 
               <div className="flex items-center gap-2 mb-5">
-                <span className="text-[44px] font-bold text-[#111e18] tracking-tight leading-none">
+                <span className="text-[44px] font-bold text-[#1a1a1a] tracking-tight leading-none">
                   {formatINR(activePrice)}
                 </span>
                 <div className="flex flex-col leading-tight">
-                  <span className="text-[17px] font-semibold text-[#111e18]">{periodLabel}</span>
-                  <span className="text-[11.5px] text-[#6d7d74]">
+                  <span className="text-[17px] font-semibold text-[#1a1a1a]">{periodLabel}</span>
+                  <span className="text-[11.5px] text-[#6b7280]">
                     billed {isAnnual ? 'annually' : 'monthly'}
                   </span>
                 </div>
@@ -1084,7 +1078,7 @@ function OnboardingContent() {
                   ? activePos.tabletBullets
                   : activeStandalone!.features
                 ).map((feat) => (
-                  <li key={feat} className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#1c3228]">
+                  <li key={feat} className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#1a1a1a]">
                     <span className="material-symbols-outlined text-[18px] text-[#0a714e] flex-shrink-0">
                       check_circle
                     </span>
@@ -1094,11 +1088,11 @@ function OnboardingContent() {
               </ul>
 
               {formData.product === 'POS' ? (
-                <div className="pt-4 pb-5 border-t border-[#edf2ef] flex items-center justify-between gap-2">
+                <div className="pt-4 pb-5 border-t border-[#f3f4f6] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setShowCompareModal(true)}
-                    className="text-[13px] text-[#526059] hover:text-[#0a714e] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    className="text-[13px] text-[#4b5563] hover:text-[#0a714e] font-semibold inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span className="font-bold text-[#0a714e]">Compare</span>{' '}
                     {otherPos.name} {formatINR(otherPosPrice)}
@@ -1107,7 +1101,7 @@ function OnboardingContent() {
                   </button>
                 </div>
               ) : (
-                <p className="pt-4 pb-5 border-t border-[#edf2ef] text-[12px] text-[#6d7d74]">
+                <p className="pt-4 pb-5 border-t border-[#f3f4f6] text-[12px] text-[#6b7280]">
                   {activeStandalone!.note}
                 </p>
               )}
@@ -1118,13 +1112,13 @@ function OnboardingContent() {
                   setError('');
                   setStep(2);
                 }}
-                className="w-full bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white py-3.5 rounded-full font-semibold text-[15.5px] transition-all shadow-[0_10px_24px_-10px_rgba(10,113,78,0.5)] inline-flex items-center justify-center gap-2 cursor-pointer mb-3"
+                className="w-full bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white py-3.5 rounded-full font-semibold text-[15.5px] transition-all shadow-[0_10px_24px_-10px_rgba(10,113,78,0.25)] inline-flex items-center justify-center gap-2 cursor-pointer mb-3"
               >
                 <span>{ctaLabel}</span>
                 <span className="material-symbols-outlined text-[19px]">arrow_forward</span>
               </button>
 
-              <p className="text-[11.5px] text-[#5c6b63] text-center flex items-center justify-center gap-1">
+              <p className="text-[11.5px] text-[#6b7280] text-center flex items-center justify-center gap-1">
                 <span className="material-symbols-outlined text-[14px] text-[#0a714e]">verified_user</span>
                 {formData.product === 'POS'
                   ? 'No card. No charge today. Cancel in one tap.'
@@ -1136,12 +1130,12 @@ function OnboardingContent() {
           {/* MOBILE (<md) */}
           <div className="flex md:hidden flex-1 flex-col">
             <div className="flex-1 px-5 pt-3 pb-28">
-              <h1 className="font-serif text-[34px] min-[390px]:text-[38px] font-medium text-[#0a714e] tracking-[-0.02em] leading-[1.06] mb-2">
+              <h1 className="font-serif text-[34px] min-[390px]:text-[38px] font-normal text-[#1a1a1a] tracking-[-0.02em] leading-[1.06] mb-2">
                 What does your
                 <br />
                 restaurant need?
               </h1>
-              <p className="text-[14.5px] text-[#526059] mb-5">
+              <p className="text-[14.5px] text-[#4b5563] mb-5">
                 Pick what fits you best — switch anytime.
               </p>
 
@@ -1151,16 +1145,16 @@ function OnboardingContent() {
                   onClick={() => setFormData({ ...formData, product: 'POS' })}
                   className={`w-full rounded-[18px] p-4 flex items-center gap-3 text-left transition-all cursor-pointer ${
                     formData.product === 'POS'
-                      ? 'bg-[#ecf7f1] border-[1.5px] border-[#0a714e] shadow-[0_6px_18px_-12px_rgba(10,113,78,0.28)]'
-                      : 'bg-white border border-[#e3eae6]'
+                      ? 'bg-[#f3f8f6] border-[1.5px] border-[#0a714e] shadow-[0_6px_18px_-12px_rgba(0,0,0,0.05)]'
+                      : 'bg-white border border-[#e5e7eb]'
                   }`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#d6efe1] text-[#0a714e] flex items-center justify-center flex-shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[#e6f1ed] text-[#0a714e] flex items-center justify-center flex-shrink-0">
                     <span className="material-symbols-outlined text-[22px]">point_of_sale</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-[15.5px] font-bold text-[#111e18] leading-snug">
+                      <span className="text-[15.5px] font-bold text-[#1a1a1a] leading-snug">
                         Run my whole restaurant
                       </span>
                       <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -1171,7 +1165,7 @@ function OnboardingContent() {
                           className={`w-6 h-6 rounded-full flex items-center justify-center border-[1.5px] ${
                             formData.product === 'POS'
                               ? 'bg-[#0a714e] border-[#0a714e] text-white'
-                              : 'border-[#cbd6d0]'
+                              : 'border-[#d1d5db]'
                           }`}
                         >
                           {formData.product === 'POS' && (
@@ -1182,7 +1176,7 @@ function OnboardingContent() {
                         </span>
                       </div>
                     </div>
-                    <p className="text-[12.5px] text-[#5c6b63] mt-0.5 leading-snug">
+                    <p className="text-[12.5px] text-[#6b7280] mt-0.5 leading-snug">
                       POS, QR ordering, kitchen, billing, stock
                     </p>
                   </div>
@@ -1198,8 +1192,8 @@ function OnboardingContent() {
                       onClick={() => setFormData({ ...formData, product: product.id })}
                       className={`w-full rounded-[18px] p-4 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${
                         selected
-                          ? 'bg-[#ecf7f1] border-[1.5px] border-[#0a714e] shadow-[0_6px_18px_-12px_rgba(10,113,78,0.28)]'
-                          : 'bg-white border border-[#e3eae6]'
+                          ? 'bg-[#f3f8f6] border-[1.5px] border-[#0a714e] shadow-[0_6px_18px_-12px_rgba(0,0,0,0.05)]'
+                          : 'bg-white border border-[#e5e7eb]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -1207,10 +1201,10 @@ function OnboardingContent() {
                           <span className="material-symbols-outlined text-[22px]">{product.icon}</span>
                         </div>
                         <div className="min-w-0">
-                          <div className="text-[15.5px] font-bold text-[#111e18] leading-snug">
+                          <div className="text-[15.5px] font-bold text-[#1a1a1a] leading-snug">
                             {product.title}
                           </div>
-                          <div className="text-[12.5px] text-[#5c6b63] mt-0.5">
+                          <div className="text-[12.5px] text-[#6b7280] mt-0.5">
                             {product.mobileDesc}
                           </div>
                         </div>
@@ -1220,7 +1214,7 @@ function OnboardingContent() {
                           className={`w-6 h-6 rounded-full flex items-center justify-center border-[1.5px] ${
                             selected
                               ? 'bg-[#0a714e] border-[#0a714e] text-white'
-                              : 'border-[#cbd6d0]'
+                              : 'border-[#d1d5db]'
                           }`}
                         >
                           {selected && (
@@ -1229,9 +1223,9 @@ function OnboardingContent() {
                             </svg>
                           )}
                         </span>
-                        <span className="text-[15px] font-bold text-[#111e18] whitespace-nowrap leading-none">
+                        <span className="text-[15px] font-bold text-[#1a1a1a] whitespace-nowrap leading-none">
                           {formatINR(price)}
-                          <span className="text-[12px] font-medium text-[#5c6b63]">{periodLabel}</span>
+                          <span className="text-[12px] font-medium text-[#6b7280]">{periodLabel}</span>
                         </span>
                       </div>
                     </button>
@@ -1239,10 +1233,10 @@ function OnboardingContent() {
                 })}
               </div>
 
-              <div className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#7b8b82] mb-2.5 pl-1">
+              <div className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#6b7280] mb-2.5 pl-1">
                 Your Plan
               </div>
-              <div className="bg-white rounded-[20px] border border-[#e3eae6] p-3.5 shadow-[0_10px_28px_-18px_rgba(10,113,78,0.16)]">
+              <div className="bg-white rounded-[20px] border border-[#e5e7eb] p-3.5 shadow-[0_10px_28px_-18px_rgba(0,0,0,0.05)]">
                 <div className="mb-3">
                   <BillingToggle
                     fullWidth
@@ -1264,8 +1258,8 @@ function OnboardingContent() {
                           onClick={() => setFormData({ ...formData, plan: tierKey })}
                           className={`relative rounded-[14px] p-3 text-left transition-all cursor-pointer ${
                             selected
-                              ? 'bg-[#eff8f3] border-[1.5px] border-[#0a714e]'
-                              : 'bg-white border border-[#e4ebe7]'
+                              ? 'bg-[#f3f8f6] border-[1.5px] border-[#0a714e]'
+                              : 'bg-white border border-[#e5e7eb]'
                           }`}
                         >
                           {selected && (
@@ -1276,20 +1270,20 @@ function OnboardingContent() {
                             </span>
                           )}
                           <div className="flex flex-wrap items-center gap-1 mb-1">
-                            <span className="text-[14px] font-bold text-[#111e18]">{tier.name}</span>
+                            <span className="text-[14px] font-bold text-[#1a1a1a]">{tier.name}</span>
                             {tier.recommended && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#d8f0e2] text-[#0a714e]">
+                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#e6f1ed] text-[#0a714e]">
                                 Recommended
                               </span>
                             )}
                           </div>
                           <div className="flex items-baseline gap-0.5 mb-0.5">
-                            <span className="text-[20px] font-bold text-[#111e18] tracking-tight leading-none">
+                            <span className="text-[20px] font-bold text-[#1a1a1a] tracking-tight leading-none">
                               {formatINR(price)}
                             </span>
-                            <span className="text-[11.5px] text-[#5c6b63]">{periodLabel}</span>
+                            <span className="text-[11.5px] text-[#6b7280]">{periodLabel}</span>
                           </div>
-                          <p className="text-[11.5px] text-[#6d7d74] leading-tight">
+                          <p className="text-[11.5px] text-[#6b7280] leading-tight">
                             {tier.shortDesc}
                           </p>
                         </button>
@@ -1297,28 +1291,28 @@ function OnboardingContent() {
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-[14px] bg-[#eff8f3] border border-[#0a714e]/30 p-3.5">
+                  <div className="rounded-[14px] bg-[#f3f8f6] border border-[#0a714e]/30 p-3.5">
                     <div className="flex items-baseline gap-1 mb-2">
-                      <span className="text-[22px] font-bold text-[#111e18]">{formatINR(activePrice)}</span>
-                      <span className="text-[12px] text-[#5c6b63]">{periodLabel} · GST incl.</span>
+                      <span className="text-[22px] font-bold text-[#1a1a1a]">{formatINR(activePrice)}</span>
+                      <span className="text-[12px] text-[#6b7280]">{periodLabel} · GST incl.</span>
                     </div>
                     <ul className="space-y-1.5 mb-2">
                       {activeStandalone!.features.map((feat) => (
-                        <li key={feat} className="text-[12px] text-[#1c3228] flex items-center gap-1.5">
+                        <li key={feat} className="text-[12px] text-[#1a1a1a] flex items-center gap-1.5">
                           <span className="material-symbols-outlined text-[14px] text-[#0a714e]">check_circle</span>
                           {feat}
                         </li>
                       ))}
                     </ul>
-                    <p className="text-[11px] text-[#6d7d74]">{activeStandalone!.note}</p>
+                    <p className="text-[11px] text-[#6b7280]">{activeStandalone!.note}</p>
                   </div>
                 )}
               </div>
             </div>
 
             {/* Docked Bottom Sticky CTA */}
-            <div className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#e6ede9] px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-18px_rgba(0,0,0,0.12)]">
-              <p className="text-[12px] text-[#526059] font-medium text-center mb-2 flex items-center justify-center gap-1">
+            <div className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#e5e7eb] px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-18px_rgba(0,0,0,0.12)]">
+              <p className="text-[12px] text-[#4b5563] font-medium text-center mb-2 flex items-center justify-center gap-1">
                 <span className="material-symbols-outlined text-[14px] text-[#0a714e]">lock</span>
                 {formData.product === 'POS'
                   ? 'No card. No charge today.'
@@ -1330,7 +1324,7 @@ function OnboardingContent() {
                   setError('');
                   setStep(2);
                 }}
-                className="w-full bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white py-3.5 rounded-full font-semibold text-[15.5px] shadow-[0_10px_24px_-10px_rgba(10,113,78,0.5)] inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white py-3.5 rounded-full font-semibold text-[15.5px] shadow-[0_10px_24px_-10px_rgba(10,113,78,0.25)] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{ctaLabel}</span>
                 <span className="material-symbols-outlined text-[19px]">arrow_forward</span>
@@ -1345,16 +1339,16 @@ function OnboardingContent() {
         <div className="flex-1 flex flex-col items-center justify-center px-5 sm:px-8 pt-4 pb-10">
           <div className="w-full max-w-[520px]">
             <div className="text-left md:text-center mb-5">
-              <h1 className="font-serif text-[32px] sm:text-[40px] font-semibold text-[#111e18] tracking-[-0.02em] leading-[1.08] mb-1.5">
+              <h1 className="font-serif text-[32px] sm:text-[40px] font-normal text-[#1a1a1a] tracking-[-0.02em] leading-[1.08] mb-1.5">
                 Create your account
               </h1>
-              <p className="text-[14.5px] text-[#526059]">
+              <p className="text-[14.5px] text-[#4b5563]">
                 Just a few details and your restaurant is live.
               </p>
             </div>
 
-            <div className="bg-white rounded-[24px] border border-[#e3eae6] shadow-[0_20px_50px_-24px_rgba(10,113,78,0.18)] p-5 sm:p-7">
-              <div className="flex items-start justify-between gap-3 rounded-2xl bg-[#eff8f3] border border-[#cfe7da] p-3.5 mb-5">
+            <div className="bg-white rounded-[24px] border border-[#e5e7eb] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.06)] p-5 sm:p-7">
+              <div className="flex items-start justify-between gap-3 rounded-2xl bg-[#f3f8f6] border border-[#cce2d9] p-3.5 mb-5">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <span className="material-symbols-outlined text-[19px] text-[#0a714e] mt-0.5 flex-shrink-0">
                     {formData.product === 'POS'
@@ -1364,12 +1358,12 @@ function OnboardingContent() {
                       : 'groups'}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[13.5px] font-bold text-[#111e18]">
+                    <div className="text-[13.5px] font-bold text-[#1a1a1a]">
                       {formData.product === 'POS'
                         ? `POS System — ${activePos.name}`
                         : activeStandalone!.name}
                     </div>
-                    <div className="text-[12px] text-[#355246] mt-0.5">
+                    <div className="text-[12px] text-[#4b5563] mt-0.5">
                       <strong>
                         {formatINR(activePrice)}
                         {periodLabel}
@@ -1403,7 +1397,7 @@ function OnboardingContent() {
               )}
 
               {successMessage && (
-                <div className="p-3.5 rounded-xl bg-[#eff8f3] text-[#0a714e] text-[13px] font-medium border border-[#cfe7da] flex items-center gap-2 mb-4">
+                <div className="p-3.5 rounded-xl bg-[#f3f8f6] text-[#0a714e] text-[13px] font-medium border border-[#cce2d9] flex items-center gap-2 mb-4">
                   <span className="material-symbols-outlined text-[18px] flex-shrink-0">check_circle</span>
                   <span>{successMessage}</span>
                 </div>
@@ -1411,14 +1405,14 @@ function OnboardingContent() {
 
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 <div>
-                  <label className="block text-[13px] font-semibold text-[#23332c] mb-1" htmlFor="name">
+                  <label className="block text-[13px] font-semibold text-[#374151] mb-1" htmlFor="name">
                     Restaurant Name
                   </label>
                   <input
                     id="name"
                     type="text"
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-[#f7faf8] border border-[#dce4df] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#111e18] text-[16px] sm:text-[14px] placeholder:text-[#8fa096]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#1a1a1a] text-[16px] sm:text-[14px] placeholder:text-[#9ca3af]"
                     placeholder="The Coastal Bistro"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -1426,7 +1420,7 @@ function OnboardingContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[13px] font-semibold text-[#23332c] mb-1" htmlFor="email">
+                  <label className="block text-[13px] font-semibold text-[#374151] mb-1" htmlFor="email">
                     Email Address
                   </label>
                   <div className="relative flex items-center">
@@ -1434,7 +1428,7 @@ function OnboardingContent() {
                       id="email"
                       type="email"
                       required
-                      className="w-full pl-4 pr-28 py-3 rounded-xl bg-[#f7faf8] border border-[#dce4df] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#111e18] text-[16px] sm:text-[14px] placeholder:text-[#8fa096]"
+                      className="w-full pl-4 pr-28 py-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#1a1a1a] text-[16px] sm:text-[14px] placeholder:text-[#9ca3af]"
                       placeholder="owner@restaurant.com"
                       value={formData.admin_email}
                       onChange={(e) => handleEmailChange(e.target.value)}
@@ -1443,7 +1437,7 @@ function OnboardingContent() {
                       type="button"
                       onClick={handleSendOtp}
                       disabled={sendingOtp || cooldown > 0 || !formData.admin_email}
-                      className="absolute right-1.5 px-3 py-1.5 bg-white hover:bg-[#eff8f3] text-[#0a714e] text-[12px] font-bold rounded-lg border border-[#d4e2da] shadow-2xs transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
+                      className="absolute right-1.5 px-3 py-1.5 bg-white hover:bg-[#f3f8f6] text-[#0a714e] text-[12px] font-bold rounded-lg border border-[#e5e7eb] shadow-2xs transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
                     >
                       {sendingOtp ? (
                         <span className="inline-block w-3.5 h-3.5 border-2 border-[#0a714e]/30 border-t-[#0a714e] rounded-full animate-spin" />
@@ -1460,10 +1454,10 @@ function OnboardingContent() {
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="block text-[13px] font-semibold text-[#23332c]" htmlFor="otp">
+                    <label className="block text-[13px] font-semibold text-[#374151]" htmlFor="otp">
                       6-Digit Verification Code
                     </label>
-                    <span className="text-[11.5px] text-[#6d7d74]">
+                    <span className="text-[11.5px] text-[#6b7280]">
                       {otpSent ? 'Valid for 10 min' : 'Tap Send Code above'}
                     </span>
                   </div>
@@ -1474,7 +1468,7 @@ function OnboardingContent() {
                     pattern="[0-9]*"
                     maxLength={6}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#f3fbf7] border border-[#b7dcc8] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#111e18] text-center font-mono text-[18px] tracking-[0.25em] font-bold placeholder:tracking-normal placeholder:font-sans placeholder:text-[13px] placeholder:text-[#7c9487]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#f6faf8] border border-[#b8d6ca] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#1a1a1a] text-center font-mono text-[18px] tracking-[0.25em] font-bold placeholder:tracking-normal placeholder:font-sans placeholder:text-[13px] placeholder:text-[#9ca3af]"
                     placeholder="Enter 6-digit code"
                     value={formData.email_verification_otp}
                     onChange={(e) =>
@@ -1487,7 +1481,7 @@ function OnboardingContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[13px] font-semibold text-[#23332c] mb-1" htmlFor="password">
+                  <label className="block text-[13px] font-semibold text-[#374151] mb-1" htmlFor="password">
                     Password
                   </label>
                   <div className="relative">
@@ -1496,14 +1490,14 @@ function OnboardingContent() {
                       type={showPassword ? 'text' : 'password'}
                       required
                       minLength={6}
-                      className="w-full px-4 py-3 rounded-xl bg-[#f7faf8] border border-[#dce4df] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#111e18] text-[16px] sm:text-[14px] placeholder:text-[#8fa096] pr-11"
+                      className="w-full px-4 py-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#1a1a1a] text-[16px] sm:text-[14px] placeholder:text-[#9ca3af] pr-11"
                       placeholder="Minimum 6 characters"
                       value={formData.admin_password}
                       onChange={(e) => setFormData({ ...formData, admin_password: e.target.value })}
                     />
                     <button
                       type="button"
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#7c8c83] hover:text-[#111e18] cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9ca3af] hover:text-[#1a1a1a] cursor-pointer"
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
@@ -1515,13 +1509,13 @@ function OnboardingContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[13px] font-semibold text-[#23332c] mb-1" htmlFor="phone">
-                    Phone Number <span className="text-[#7b8b82] font-normal">(Optional)</span>
+                  <label className="block text-[13px] font-semibold text-[#374151] mb-1" htmlFor="phone">
+                    Phone Number <span className="text-[#6b7280] font-normal">(Optional)</span>
                   </label>
                   <input
                     id="phone"
                     type="tel"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f7faf8] border border-[#dce4df] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#111e18] text-[16px] sm:text-[14px] placeholder:text-[#8fa096]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] focus:bg-white focus:border-[#0a714e] focus:ring-2 focus:ring-[#0a714e]/15 outline-none transition-all text-[#1a1a1a] text-[16px] sm:text-[14px] placeholder:text-[#9ca3af]"
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -1535,7 +1529,7 @@ function OnboardingContent() {
                       setError('');
                       setStep(1);
                     }}
-                    className="hidden sm:inline-flex items-center justify-center gap-1 px-5 py-3.5 rounded-full border border-[#d6e0da] text-[#283c32] font-semibold text-[14.5px] hover:bg-[#f4f8f5] transition-colors cursor-pointer"
+                    className="hidden sm:inline-flex items-center justify-center gap-1 px-5 py-3.5 rounded-full border border-[#d1d5db] text-[#374151] font-semibold text-[14.5px] hover:bg-[#f9fafb] transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[18px]">arrow_back</span>
                     Back
@@ -1543,7 +1537,7 @@ function OnboardingContent() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white py-3.5 rounded-full font-semibold text-[15.5px] shadow-[0_10px_24px_-10px_rgba(10,113,78,0.5)] inline-flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
+                    className="flex-1 bg-[#0a714e] hover:bg-[#085a3e] active:scale-[0.99] text-white py-3.5 rounded-full font-semibold text-[15.5px] shadow-[0_10px_24px_-10px_rgba(10,113,78,0.25)] inline-flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
                   >
                     {loading ? (
                       <span className="inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -1557,7 +1551,7 @@ function OnboardingContent() {
                 </div>
               </form>
 
-              <p className="mt-4 text-center text-[12px] text-[#66766e] flex items-center justify-center gap-1.5 flex-wrap">
+              <p className="mt-4 text-center text-[12px] text-[#6b7280] flex items-center justify-center gap-1.5 flex-wrap">
                 <span className="material-symbols-outlined text-[14px] text-[#0a714e]">verified_user</span>
                 <span>SSL encrypted</span>
                 <span>·</span>
@@ -1565,7 +1559,7 @@ function OnboardingContent() {
               </p>
             </div>
 
-            <p className="mt-5 text-center text-[13px] text-[#5c6b63] md:hidden">
+            <p className="mt-5 text-center text-[13px] text-[#6b7280] md:hidden">
               Already have an account?{' '}
               <Link href="/login" className="text-[#0a714e] font-bold hover:underline">
                 Log in
@@ -1578,19 +1572,19 @@ function OnboardingContent() {
       {/* STEP 3: DONE */}
       {step === 3 && (
         <div className="flex-1 flex flex-col items-center justify-center px-5 pb-12 pt-4">
-          <div className="w-full max-w-[460px] bg-white rounded-[24px] border border-[#e3eae6] shadow-[0_22px_50px_-24px_rgba(10,113,78,0.22)] p-8 text-center">
-            <div className="w-16 h-16 rounded-full bg-[#dff3e8] text-[#0a714e] mx-auto mb-5 flex items-center justify-center">
+          <div className="w-full max-w-[460px] bg-white rounded-[24px] border border-[#e5e7eb] shadow-[0_22px_50px_-24px_rgba(0,0,0,0.06)] p-8 text-center">
+            <div className="w-16 h-16 rounded-full bg-[#e6f1ed] text-[#0a714e] mx-auto mb-5 flex items-center justify-center">
               <span className="material-symbols-outlined text-[34px]">check_circle</span>
             </div>
-            <h1 className="font-serif text-[32px] font-semibold text-[#111e18] tracking-tight mb-2">
+            <h1 className="font-serif text-[32px] font-normal text-[#1a1a1a] tracking-tight mb-2">
               You&apos;re all set!
             </h1>
-            <p className="text-[14.5px] text-[#526059] mb-6 leading-relaxed">
+            <p className="text-[14.5px] text-[#4b5563] mb-6 leading-relaxed">
               <b>{formData.name || 'Your restaurant'}</b> is ready on Qdine. Redirecting you to your dashboard now…
             </p>
             <a
               href={redirectUrl || QDINE_APP_BASE_URL}
-              className="w-full bg-[#0a714e] hover:bg-[#085a3e] text-white py-3.5 rounded-full font-semibold text-[15px] shadow-[0_10px_24px_-10px_rgba(10,113,78,0.5)] inline-flex items-center justify-center gap-2"
+              className="w-full bg-[#0a714e] hover:bg-[#085a3e] text-white py-3.5 rounded-full font-semibold text-[15px] shadow-[0_10px_24px_-10px_rgba(10,113,78,0.25)] inline-flex items-center justify-center gap-2"
             >
               <span>Open my dashboard</span>
               <span className="material-symbols-outlined text-[19px]">arrow_forward</span>
@@ -1609,18 +1603,18 @@ function OnboardingContent() {
           aria-label="Compare POS plans"
         >
           <div
-            className="bg-white rounded-[24px] max-w-[600px] w-full p-6 shadow-2xl border border-[#e3eae6]"
+            className="bg-white rounded-[24px] max-w-[600px] w-full p-6 shadow-2xl border border-[#e5e7eb]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-5">
-              <h2 className="font-serif text-[26px] font-semibold text-[#111e18]">
+              <h2 className="font-serif text-[26px] font-normal text-[#1a1a1a]">
                 Compare POS plans
               </h2>
               <button
                 type="button"
                 onClick={() => setShowCompareModal(false)}
                 aria-label="Close comparison"
-                className="w-8 h-8 rounded-full hover:bg-[#f2f6f4] flex items-center justify-center text-[#526059] cursor-pointer"
+                className="w-8 h-8 rounded-full hover:bg-[#f3f4f6] flex items-center justify-center text-[#4b5563] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[20px]">close</span>
               </button>
@@ -1636,26 +1630,26 @@ function OnboardingContent() {
                     key={tierKey}
                     className={`rounded-2xl p-5 flex flex-col justify-between ${
                       selected
-                        ? 'bg-[#eff8f3] border-[1.5px] border-[#0a714e]'
-                        : 'bg-white border border-[#e3eae6]'
+                        ? 'bg-[#f3f8f6] border-[1.5px] border-[#0a714e]'
+                        : 'bg-white border border-[#e5e7eb]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[16px] font-bold text-[#111e18]">{tier.name}</span>
+                        <span className="text-[16px] font-bold text-[#1a1a1a]">{tier.name}</span>
                         {tier.recommended && (
-                          <span className="text-[9.5px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#dff2e7] text-[#0a714e]">
+                          <span className="text-[9.5px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#e6f1ed] text-[#0a714e]">
                             Recommended
                           </span>
                         )}
                       </div>
-                      <div className="text-[28px] font-bold text-[#111e18] mb-3">
+                      <div className="text-[28px] font-bold text-[#1a1a1a] mb-3">
                         {formatINR(price)}
-                        <span className="text-[13px] font-medium text-[#5c6b63]">{periodLabel}</span>
+                        <span className="text-[13px] font-medium text-[#6b7280]">{periodLabel}</span>
                       </div>
                       <ul className="space-y-1.5 mb-5">
                         {tier.tabletBullets.map((b) => (
-                          <li key={b} className="text-[13px] text-[#263d32] flex items-center gap-2">
+                          <li key={b} className="text-[13px] text-[#374151] flex items-center gap-2">
                             <span className="material-symbols-outlined text-[16px] text-[#0a714e]">
                               check_circle
                             </span>
@@ -1673,7 +1667,7 @@ function OnboardingContent() {
                       className={`w-full py-2.5 rounded-full text-[13.5px] font-semibold cursor-pointer ${
                         selected
                           ? 'bg-[#0a714e] text-white'
-                          : 'bg-[#f2f6f4] hover:bg-[#e4ede8] text-[#111e18]'
+                          : 'bg-[#f3f4f6] hover:bg-[#e5e7eb] text-[#1a1a1a]'
                       }`}
                     >
                       {selected ? 'Selected' : `Choose ${tier.name}`}
@@ -1693,7 +1687,7 @@ export default function OnboardingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f9fcfb]">
+        <div className="min-h-screen flex items-center justify-center bg-[#fdfaf6]">
           <span className="inline-block w-7 h-7 border-2 border-[#0a714e]/30 border-t-[#0a714e] rounded-full animate-spin" />
         </div>
       }
